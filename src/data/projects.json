@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Multi-Language Code Editor",
+    "desc": "Horizon Code Editor is a modern, collaborative code execution and snippet sharing platform. It allows users to write, run, and share code snippets in multiple languages with a beautiful, multi-themed interface.",
+    "tags": ["React", "DaisyUI","Zustand","Node.js","Express.js","MongoDB", "Monaco Editor", "Firebase","Piston API"],
+    "img": "/assets/code-editor.jpg",
+    "demo": "https://code-editor-1s9.pages.dev",
+    "github": "https://github.com/Piyush-Singh-coder/code-editor/"
+  },
+  {
+    "title": "TeleMedicine Web Application",
+    "desc": "A modern telemedicine platform that enables secure, role-based access for patients, doctors, and admins, supports multilingual experiences, offers medicine management, integrates real-time video consultations via Jitsi, and includes an AI-powered symptom checker for preliminary medical guidance.",
+    "tags": ["React", "DaisyUI","Zustand","Node.js","Express.js","MongoDB", "Jitsi"],
+    "img": "/assets/telemed.jpg",
+    "demo": "https://telemed-0k4p.onrender.com",
+    "github": "https://github.com/Piyush-Singh-coder/TeleMed"
+  },
+  {
+    "title": "AI SaaS Web Application",
+    "desc": "A SaaS platform that delivers secure Clerk-based authentication, subscription billing with Neon serverless PostgreSQL, and a suite of AI-powered tools including content generation, image editing, and resume analysis, all designed with a scalable architecture for premium feature access and a smooth, extensible user experience.",
+    "tags": ["React", "Tailwind CSS", "Nodejs", "Express.js", "PostgreSQL", "Neon", "Clerk", "Cloudinary","Gemini API"],
+    "img": "/assets/omni.jpg",
+    "demo": "https://omni-ai-nine.vercel.app",
+    "github": "https://github.com/Piyush-Singh-coder/OmniAI"
+  },
+  {
+    "title": "Realtime Chat Application",
+    "desc": "A Developed a MERN + Socket.io application enabling real-time messaging, live online user presence, and global state management with Zustand, secured by JWT-based authentication and authorization, and reinforced with robust client- and server-side error handling for a resilient, scalable system.",
+    "tags": ["React", "DaisyUI", "Nodejs", "Express.js", "MongoDB", "Socket.io", "Zustand", "Cloudinary"],
+    "img": "/assets/chat.png",
+    "demo": "https://chatty-i0ke.onrender.com",
+    "github": "https://github.com/Piyush-Singh-coder/chatty"
+  },
+  {
+    "title": "Expense Tracker Web Application",
+    "desc": "A MERN stack finance application featuring secure JWT authentication, personalized dashboards, income and expense tracking with interactive bar, line, and pie charts, category-based analytics, Excel export, responsive design, and intuitive sidebar navigation for a smooth cross-device experience.",
+    "tags": ["React", "Tailwind CSS", "Nodejs", "Express.js", "MongoDB", "JWT"],
+    "img": "/assets/expense-tracker.png",
+    "demo": "https://expense-tracker-ebon-seven-61.vercel.app/login",
+    "github": "https://github.com/Piyush-Singh-coder/ExpenseTrackerApp"
+  },
+  {
+    "title": "RAG ChatBot Application",
+    "desc": "A multimodal AI knowledge application that ingests PDFs, images, and audio by converting them into searchable text, runs an in-memory RAG system using LangChain and FAISS for context-grounded retrieval, and delivers strictly source-based, citable answers with document and page-level references to ensure accuracy and trust.",
+    "tags": ["Streamlit", "Python", "Langchain", "FAISS", "Huggingface","Gemini API"],
+    "img": "/assets/rag.png",
+    "demo": "https://piyush-singh-coder-streamlit-rag-ragchat-02-mybj3l.streamlit.app/",
+    "github": "https://github.com/Piyush-Singh-coder/"
+  }
+]
