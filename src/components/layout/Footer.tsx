@@ -1,12 +1,21 @@
 import React from "react";
 import { Github, Linkedin, Mail } from "lucide-react";
+import { useScrollReveal } from "../../hooks/useScrollReveal";
 
 const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
+  const { ref, isVisible } = useScrollReveal();
 
   return (
-    <footer className="bg-base-300 text-base-content font-sans">
-      <div className="container mx-auto px-4 py-16">
+    <footer
+      className="bg-base-300 text-base-content font-sans overflow-hidden"
+      ref={ref}
+    >
+      <div
+        className={`container mx-auto px-4 py-16 transition-all duration-1000 transform ${
+          isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+        }`}
+      >
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
           {/* Brand Column */}
           <div className="space-y-4">

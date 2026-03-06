@@ -9,6 +9,7 @@ import {
   Loader2,
 } from "lucide-react";
 import emailjs from "@emailjs/browser";
+import { useScrollReveal } from "../../hooks/useScrollReveal";
 
 const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -22,6 +23,8 @@ const Contact: React.FC = () => {
   const [submitStatus, setSubmitStatus] = useState<
     "idle" | "success" | "error"
   >("idle");
+
+  const { ref, isVisible } = useScrollReveal();
 
   // EmailJS Configuration - REPLACE WITH YOUR ACTUAL KEYS
   const SERVICE_ID = "service_qgz8a4v";
@@ -72,13 +75,23 @@ const Contact: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-20 bg-base-200">
-      <div className="container mx-auto px-4 max-w-4xl">
+    <section
+      id="contact"
+      className="py-20 bg-base-200 overflow-hidden"
+      ref={ref}
+    >
+      <div
+        className={`container mx-auto px-4 max-w-4xl transition-all duration-1000 transform ${
+          isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-16"
+        }`}
+      >
         <div className="card bg-base-100 shadow-xl overflow-hidden">
           <div className="flex flex-col md:flex-row">
             <div className="p-10 md:w-1/2 bg-accent text-accent-content flex flex-col justify-between">
               <div>
-                <h2 className="text-3xl text-primary font-bold mb-6">Let's Chat</h2>
+                <h2 className="text-3xl text-primary font-bold mb-6">
+                  Let's Chat
+                </h2>
                 <p className="mb-8 opacity-90">
                   Have a project in mind or just want to say hi? I'm currently
                   open to new opportunities.

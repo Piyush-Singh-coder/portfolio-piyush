@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from "react";
 import Navbar from "./components/layout/Navbar";
 import Hero from "./components/sections/Hero";
+import Stats from "./components/sections/Stats";
 import About from "./components/sections/About";
 import Projects from "./components/sections/Projects";
 import Experience from "./components/sections/Experience";
 import Contact from "./components/sections/Contact";
 import Footer from "./components/layout/Footer";
+import ScrollToTop from "./components/ui/ScrollToTop";
 
 const App: React.FC = () => {
   const [theme, setTheme] = useState("halloween");
@@ -18,12 +20,16 @@ const App: React.FC = () => {
   return (
     <div className="min-h-screen font-sans selection:bg-primary selection:text-primary-content transition-colors duration-300">
       <Navbar theme={theme} setTheme={setTheme} />
-      <Hero />
-      <About />
-      <Projects />
-      <Experience />
-      <Contact />
+      <main>
+        <Hero />
+        <Stats />
+        <About />
+        <Projects />
+        <Experience />
+        <Contact />
+      </main>
       <Footer />
+      <ScrollToTop />
     </div>
   );
 };
