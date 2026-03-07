@@ -23,11 +23,11 @@ const Hero: React.FC = () => {
       <div className="absolute bottom-1/4 left-1/2 w-96 h-96 bg-accent/20 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob animation-delay-4000"></div>
 
       <div
-        className={`max-w-5xl mx-auto px-8 lg:px-12 z-10 transition-all duration-1000 transform ${
+        className={`max-w-4xl mx-auto px-4 z-10 transition-all duration-1000 transform ${
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
         }`}
       >
-        <div className="flex flex-col-reverse lg:flex-row items-center justify-center gap-8 lg:gap-12">
+        <div className="flex flex-col-reverse lg:flex-row items-center justify-between gap-4 lg:gap-8">
           {/* Text Content */}
           <div className="lg:w-1/2 text-center lg:text-left">
             <h1 className="text-5xl lg:text-7xl font-bold mb-6 tracking-tight">

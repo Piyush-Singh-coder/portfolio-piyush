@@ -11,22 +11,26 @@ const ThemeController: React.FC<ThemeControllerProps> = ({
 }) => {
   const themes = [
     "light",
-  "valentine",
-  "halloween",
-  "forest",
-  "black",
-  "luxury",
-  "dracula",
-  "lofi",
-  "night",
-  "coffee",
-  "fantasy",
-  "sunset",
+    "valentine",
+    "halloween",
+    "forest",
+    "black",
+    "luxury",
+    "dracula",
+    "lofi",
+    "night",
+    "coffee",
+    "fantasy",
+    "sunset",
   ];
 
   return (
     <div className="dropdown dropdown-end">
-      <div tabIndex={0} role="button" className="btn btn-ghost m-1">
+      <div
+        tabIndex={0}
+        role="button"
+        className="btn btn-ghost m-1 hover:bg-base-content/10 hover:backdrop-blur-md hover:shadow-sm transition-all duration-300"
+      >
         Theme
         <svg
           width="12px"
@@ -40,7 +44,7 @@ const ThemeController: React.FC<ThemeControllerProps> = ({
       </div>
       <ul
         tabIndex={0}
-        className="dropdown-content z-1 p-2 shadow-2xl bg-base-300 rounded-box w-52 h-96 overflow-y-auto"
+        className="dropdown-content z-1 p-2 shadow-2xl bg-base-200/90 backdrop-blur-xl rounded-box w-52 h-96 overflow-y-auto border border-base-200"
       >
         {themes.map((t) => (
           <li key={t}>

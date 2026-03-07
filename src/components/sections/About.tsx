@@ -11,6 +11,10 @@ import {
   Layers,
   Network,
   Link,
+  Trophy,
+  Award,
+  Star,
+  Medal,
 } from "lucide-react";
 import SkillBadge from "../ui/SkillBadge";
 import { useScrollReveal } from "../../hooks/useScrollReveal";
@@ -40,33 +44,95 @@ const About: React.FC = () => {
                 : "opacity-0 -translate-x-12"
             }`}
           >
-            <p className="text-lg leading-relaxed opacity-80">
+            <p className="text-md leading-relaxed opacity-80">
               I’m a{" "}
               <span className="font-bold">
-                {" "}
-                backend-focused full-stack developer
+                backend-focused software developer
               </span>{" "}
-              experienced in building scalable web applications using
-              Node.js/Express, Django, and Spring Boot. I’m currently
-              specializing in Java-based enterprise development, with a strong
-              focus on clean architecture and performance. I enjoy solving
-              complex backend problems and turning them into smooth, reliable
-              user experiences.
+              experienced in building scalable web applications using Node.js/Express, FastAPI, and Spring Boot. I focus on designing reliable APIs, efficient backend systems, and clean architectures that support maintainable and high-performance applications. My main interest is backend development and system design, where scalability and code quality matter.
             </p>
-            <p className="text-lg leading-relaxed opacity-80">
-              <span className="font-bold">Generative AI (GenAI)</span> –
-              Experimenting with RAG (Retrieval-Augmented Generation) and
-              LangChain to build context-aware AI applications. I’m looking for
-              Software Engineer opportunities where I can leverage my experience
-              to create reliable and scalable products.
+
+            <p className="text-md leading-relaxed opacity-80">
+              Recently, I’ve also been exploring{" "}
+              <span className="font-bold">Generative AI</span> development,
+              experimenting with RAG and LangChain to build context-aware AI applications. I’m currently seeking Software Engineer opportunities where I can contribute to building scalable and reliable products.
             </p>
-            <p className="text-lg leading-relaxed opacity-80">
-              When I'm not coding, you can find me exploring new design trends,
-              contributing to open-source, or gaming.
-            </p>
-            <div className="pt-4">
-              <a href="/assets/resume.pdf" download>
-                <button className="btn btn-secondary gap-2 hover:-translate-y-1 transition-transform">
+
+            {/* Achievements Section */}
+            <div className="mt-2 bg-base-200/50 backdrop-blur-sm p-6 rounded-2xl border border-base-200 shadow-sm">
+              <h3 className="text-xl font-bold mb-6 flex items-center gap-2">
+                <Trophy className="text-secondary" /> Key Achievements
+              </h3>
+              <ul className="space-y-4">
+                <li className="flex items-start gap-4 hover:translate-x-2 transition-transform duration-300">
+                  <div className="bg-primary/10 p-2 rounded-lg text-primary shrink-0">
+                    <Award size={20} />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-base-content leading-tight">
+                      Winner, HackVeda Hackathon
+                    </h4>
+                    <p className="text-sm opacity-70">
+                      IBM X AWS, IILM University, Greater Noida (Jan 2026)
+                    </p>
+                  </div>
+                </li>
+                <li className="flex items-start gap-4 hover:translate-x-2 transition-transform duration-300">
+                  <div className="bg-secondary/10 p-2 rounded-lg text-secondary shrink-0">
+                    <Star size={20} />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-base-content leading-tight">
+                      98.44 Percentile
+                    </h4>
+                    <p className="text-sm opacity-70">
+                      Naukri Campus Young Turks 2025
+                    </p>
+                  </div>
+                </li>
+                <li className="flex items-start gap-4 hover:translate-x-2 transition-transform duration-300">
+                  <div className="bg-accent/10 p-2 rounded-lg text-accent shrink-0">
+                    <Medal size={20} />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-base-content leading-tight">
+                      Finalist, GenAI Hackathon
+                    </h4>
+                    <p className="text-sm opacity-70">
+                      AI Community Lucknow (Nov 2025)
+                    </p>
+                  </div>
+                </li>
+                <li className="flex items-start gap-4 hover:translate-x-2 transition-transform duration-300">
+                  <div className="bg-info/10 p-2 rounded-lg text-info shrink-0">
+                    <Medal size={20} />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-base-content leading-tight">
+                      Finalist, HackWithUp
+                    </h4>
+                    <p className="text-sm opacity-70">(Nov 2025)</p>
+                  </div>
+                </li>
+                <li className="flex items-start gap-4 hover:translate-x-2 transition-transform duration-300">
+                  <div className="bg-success/10 p-2 rounded-lg text-success shrink-0">
+                    <Code2 size={20} />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-base-content leading-tight">
+                      Ranked Top 10
+                    </h4>
+                    <p className="text-sm opacity-70">
+                      CodeRush Coding Competition
+                    </p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div className="pt-2">
+              <a href="/assets/Resume-Piyush.pdf" download>
+                <button className="btn btn-secondary gap-2 hover:-translate-y-1 transition-transform shadow-md">
                   <Download size={18} /> Download Resume
                 </button>
               </a>

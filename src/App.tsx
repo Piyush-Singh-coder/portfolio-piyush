@@ -11,15 +11,26 @@ import ScrollToTop from "./components/ui/ScrollToTop";
 
 const App: React.FC = () => {
   const [theme, setTheme] = useState("halloween");
+  const [designMode, setDesignMode] = useState("normal"); // normal | glassmorphism | claymorphism | skeumorphism
 
   useEffect(() => {
     // Set Theme Attribute on HTML tag
     document.documentElement.setAttribute("data-theme", theme);
   }, [theme]);
 
+  useEffect(() => {
+    // Set Design Attribute on HTML tag
+    document.documentElement.setAttribute("data-design", designMode);
+  }, [designMode]);
+
   return (
     <div className="min-h-screen font-sans selection:bg-primary selection:text-primary-content transition-colors duration-300">
-      <Navbar theme={theme} setTheme={setTheme} />
+      <Navbar
+        theme={theme}
+        setTheme={setTheme}
+        designMode={designMode}
+        setDesignMode={setDesignMode}
+      />
       <main>
         <Hero />
         <Stats />

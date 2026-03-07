@@ -1,0 +1,111 @@
+/* 
+  Global Design Modes Override
+  Works seamlessly with DaisyUI v5 okLCH themes via color-mix()
+*/
+
+/* -------------------------------------------
+   1. Glassmorphism Design
+------------------------------------------- */
+html[data-design="glassmorphism"] {
+  --glass-bg: color-mix(in oklab, var(--color-base-100) 60%, transparent);
+  --glass-border: color-mix(in oklab, var(--color-base-content) 15%, transparent);
+  --glass-blur: blur(16px);
+}
+
+html[data-design="glassmorphism"] body {
+  /* Ensure body has a subtle background so the blur is visible over something */
+  background-image: radial-gradient(circle at 15% 50%, color-mix(in oklab, var(--color-primary) 10%, transparent), transparent 25%),
+  radial-gradient(circle at 85% 30%, color-mix(in oklab, var(--color-secondary) 10%, transparent), transparent 25%);
+}
+
+html[data-design="glassmorphism"] .bg-base-100,
+html[data-design="glassmorphism"] .bg-base-200,
+html[data-design="glassmorphism"] .bg-base-300,
+html[data-design="glassmorphism"] .card,
+html[data-design="glassmorphism"] header,
+html[data-design="glassmorphism"] nav,
+html[data-design="glassmorphism"] footer {
+  background-color: var(--glass-bg) !important;
+  backdrop-filter: var(--glass-blur) !important;
+  -webkit-backdrop-filter: var(--glass-blur) !important;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1) !important;
+}
+
+html[data-design="glassmorphism"] .btn {
+  background-color: color-mix(in oklab, var(--color-base-content) 5%, transparent) !important;
+  backdrop-filter: var(--glass-blur) !important;
+  border: 1px solid var(--glass-border) !important;
+}
+html[data-design="glassmorphism"] .btn-primary {
+  background-color: color-mix(in oklab, var(--color-primary) 60%, transparent) !important;
+}
+
+
+/* -------------------------------------------
+   2. Claymorphism Design
+------------------------------------------- */
+html[data-design="claymorphism"] {
+  --clay-sh-dark: color-mix(in oklab, var(--color-base-content) 10%, transparent);
+  --clay-sh-light: rgba(255, 255, 255, 0.05); /* Soft highlight */
+  --clay-radius: 2rem;
+}
+
+html[data-design="claymorphism"] .rounded-2xl,
+html[data-design="claymorphism"] .rounded-xl,
+html[data-design="claymorphism"] .rounded-lg,
+html[data-design="claymorphism"] .card,
+html[data-design="claymorphism"] .btn {
+  border-radius: var(--clay-radius) !important;
+  border: none !important;
+}
+
+html[data-design="claymorphism"] .bg-base-100,
+html[data-design="claymorphism"] .bg-base-200,
+html[data-design="claymorphism"] .bg-base-300,
+html[data-design="claymorphism"] .card,
+html[data-design="claymorphism"] .btn {
+  box-shadow: 
+    8px 8px 16px var(--clay-sh-dark), 
+    -8px -8px 16px var(--clay-sh-light),
+    inset -2px -2px 4px var(--clay-sh-dark),
+    inset 2px 2px 4px var(--clay-sh-light) !important;
+}
+
+html[data-design="claymorphism"] .btn:active {
+  box-shadow: inset 6px 6px 12px var(--clay-sh-dark), inset -6px -6px 12px var(--clay-sh-light) !important;
+  transform: translateY(2px);
+}
+
+
+/* -------------------------------------------
+   3. Skeumorphism Design
+------------------------------------------- */
+html[data-design="skeumorphism"] {
+  --skeu-bg: linear-gradient(135deg, color-mix(in oklab, var(--color-base-100) 100%, white 10%) 0%, color-mix(in oklab, var(--color-base-100) 100%, black 10%) 100%);
+  --skeu-border-top: 1px solid color-mix(in oklab, var(--color-base-content) 20%, transparent);
+  --skeu-border-bottom: 2px solid color-mix(in oklab, var(--color-base-content) 40%, transparent);
+  --skeu-shadow: 4px 6px 10px rgba(0,0,0,0.2);
+}
+
+html[data-design="skeumorphism"] .bg-base-100,
+html[data-design="skeumorphism"] .bg-base-200,
+html[data-design="skeumorphism"] .bg-base-300,
+html[data-design="skeumorphism"] .card,
+html[data-design="skeumorphism"] .btn {
+  background: var(--skeu-bg) !important;
+  border-top: var(--skeu-border-top) !important;
+  border-left: var(--skeu-border-top) !important;
+  border-bottom: var(--skeu-border-bottom) !important;
+  border-right: 1px solid color-mix(in oklab, var(--color-base-content) 30%, transparent) !important;
+  box-shadow: var(--skeu-shadow) !important;
+  border-radius: 0.5rem !important;
+}
+
+html[data-design="skeumorphism"] .btn:active {
+  background: linear-gradient(135deg, color-mix(in oklab, var(--color-base-100) 100%, black 10%) 0%, color-mix(in oklab, var(--color-base-100) 100%, white 10%) 100%) !important;
+  border-top: var(--skeu-border-bottom) !important;
+  border-bottom: var(--skeu-border-top) !important;
+  box-shadow: inset 3px 3px 8px rgba(0,0,0,0.3) !important;
+  transform: translateY(2px) !important;
+}

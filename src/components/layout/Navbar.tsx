@@ -1,13 +1,21 @@
 import React, { useState, useEffect } from "react";
 import ThemeController from "../ui/ThemeController";
+import DesignController from "../ui/DesignController";
 import { Menu, X } from "lucide-react";
 
 interface NavbarProps {
   theme: string;
   setTheme: React.Dispatch<React.SetStateAction<string>>;
+  designMode: string;
+  setDesignMode: React.Dispatch<React.SetStateAction<string>>;
 }
 
-const Navbar: React.FC<NavbarProps> = ({ theme, setTheme }) => {
+const Navbar: React.FC<NavbarProps> = ({
+  theme,
+  setTheme,
+  designMode,
+  setDesignMode,
+}) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("home");
@@ -70,7 +78,7 @@ const Navbar: React.FC<NavbarProps> = ({ theme, setTheme }) => {
           <div className="flex items-center">
             <a
               href="#"
-              className="text-2xl font-black tracking-tight text-primary transition-transform hover:scale-105"
+              className="text-2xl font-black tracking-tight text-primary transition-all duration-300 hover:scale-105 hover:opacity-80"
             >
               Piyush.dev
             </a>
@@ -83,7 +91,7 @@ const Navbar: React.FC<NavbarProps> = ({ theme, setTheme }) => {
                 <li key={link.name}>
                   <a
                     href={link.href}
-                    className={`nav-link px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 hover:bg-base-300 ${
+                    className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 hover:bg-base-content/10 hover:backdrop-blur-md hover:shadow-sm ${
                       activeSection === link.href.substring(1)
                         ? "text-primary bg-base-300/50 shadow-sm"
                         : "text-base-content/80 hover:text-primary"
@@ -96,8 +104,12 @@ const Navbar: React.FC<NavbarProps> = ({ theme, setTheme }) => {
             </ul>
           </div>
 
-          {/* Theme & Mobile Toggle */}
-          <div className="flex items-center gap-4">
+          {/* Theme, Design & Mobile Toggle */}
+          <div className="flex items-center gap-2 lg:gap-4">
+            <DesignController
+              designMode={designMode}
+              setDesignMode={setDesignMode}
+            />
             <ThemeController theme={theme} setTheme={setTheme} />
             <button
               className="btn btn-circle btn-ghost md:hidden relative z-50"
@@ -123,13 +135,13 @@ const Navbar: React.FC<NavbarProps> = ({ theme, setTheme }) => {
             <a
               key={link.name}
               href={link.href}
-              className={`text-3xl font-bold block transition-all duration-300 transform ${
+              className={`text-3xl font-bold block px-6 py-3 rounded-2xl transition-all duration-300 transform hover:bg-base-content/10 hover:backdrop-blur-md ${
                 isMobileMenuOpen
                   ? "translate-y-0 opacity-100"
                   : "translate-y-8 opacity-0"
               } ${
                 activeSection === link.href.substring(1)
-                  ? "text-primary border-b-2 border-primary"
+                  ? "text-primary bg-base-content/5"
                   : "text-base-content hover:text-primary"
               }`}
               style={{ transitionDelay: `${index * 100}ms` }}
